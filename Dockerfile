@@ -9,10 +9,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     gnupg \
     weston \
-    waydroid \
     android-tools-adb \
     dbus \
     procps \
+    && curl -fsSL https://repo.waydro.id | bash -s resolute \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends waydroid \
     && rm -rf /var/lib/apt/lists/*
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
